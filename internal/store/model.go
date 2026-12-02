@@ -211,30 +211,11 @@ func (s *Store) ListTitles(f ListFilter) ([]Title, error) {
 		q += ` ORDER BY created_at DESC, id DESC`
 	}
 
-	rows, err := s.db.Query(q, args...)
+	ids, err := s.queryIDs(q, args...)
 	if err != nil {
 		return nil, err
 	}
-	var ids []int64
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return nil, err
-		}
-		ids = append(ids, id)
-	}
-	rows.Close()
-
-	out := make([]Title, 0, len(ids))
-	for _, id := range ids {
-		t, err := s.GetTitle(id)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, *t)
-	}
-	return out, nil
+	return s.loadTitles(ids)
 }
 
 func (s *Store) GetTitle(id int64) (*Title, error) {
@@ -650,15 +631,7 @@ func (s *Store) ListCharacters(sort string) ([]Character, error) {
 	}
 	rows.Close()
 
-	out := make([]Character, 0, len(ids))
-	for _, id := range ids {
-		c, err := s.GetCharacter(id)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, *c)
-	}
-	return out, nil
+	return s.loadCharacters(ids)
 }
 
 func (s *Store) GetCharacter(id int64) (*Character, error) {
@@ -1036,33 +1009,11 @@ func (s *Store) ListStudios(sort string) ([]Studio, error) {
 	default:
 		q += ` ORDER BY created_at DESC, id DESC`
 	}
-	return s.scanStudios(q)
-}
-
-func (s *Store) scanStudios(q string, args ...interface{}) ([]Studio, error) {
-	rows, err := s.db.Query(q, args...)
+	ids, err := s.queryIDs(q)
 	if err != nil {
 		return nil, err
 	}
-	var ids []int64
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return nil, err
-		}
-		ids = append(ids, id)
-	}
-	rows.Close()
-	out := make([]Studio, 0, len(ids))
-	for _, id := range ids {
-		st, err := s.GetStudio(id)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, *st)
-	}
-	return out, nil
+	return s.loadStudios(ids)
 }
 
 func (s *Store) GetStudio(id int64) (*Studio, error) {
@@ -1235,33 +1186,11 @@ func (s *Store) ListPeople(sort string) ([]Person, error) {
 	default:
 		q += ` ORDER BY created_at DESC, id DESC`
 	}
-	return s.scanPeople(q)
-}
-
-func (s *Store) scanPeople(q string, args ...interface{}) ([]Person, error) {
-	rows, err := s.db.Query(q, args...)
+	ids, err := s.queryIDs(q)
 	if err != nil {
 		return nil, err
 	}
-	var ids []int64
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return nil, err
-		}
-		ids = append(ids, id)
-	}
-	rows.Close()
-	out := make([]Person, 0, len(ids))
-	for _, id := range ids {
-		p, err := s.GetPerson(id)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, *p)
-	}
-	return out, nil
+	return s.loadPeople(ids)
 }
 
 func (s *Store) GetPerson(id int64) (*Person, error) {
