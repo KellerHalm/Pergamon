@@ -183,10 +183,12 @@ func (s *Store) ListTitles(f ListFilter) ([]Title, error) {
 	}
 	if f.Search != "" {
 		like := "%" + f.Search + "%"
-		q += ` AND id IN (SELECT title_id FROM title_names WHERE value LIKE ?)
+		// Условия поиска сгруппированы в скобки: без них OR «перебивал» бы
+		// фильтры по типу, категории, статусу и тегам.
+		q += ` AND (id IN (SELECT title_id FROM title_names WHERE value LIKE ?)
 		      OR id IN (SELECT title_id FROM title_creators WHERE name LIKE ?)
 		      OR id IN (SELECT tp.title_id FROM title_people tp JOIN person_names pn ON pn.person_id=tp.person_id WHERE pn.value LIKE ?)
-		      OR id IN (SELECT ts.title_id FROM title_studios ts JOIN studio_names sn ON sn.studio_id=ts.studio_id WHERE sn.value LIKE ?)`
+		      OR id IN (SELECT ts.title_id FROM title_studios ts JOIN studio_names sn ON sn.studio_id=ts.studio_id WHERE sn.value LIKE ?))`
 		args = append(args, like, like, like, like)
 	}
 	if len(f.Tags) > 0 {
