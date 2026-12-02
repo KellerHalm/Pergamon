@@ -133,10 +133,12 @@ type Title struct {
 	ReleaseStatus    string          `json:"releaseStatus"`
 	CustomList       string          `json:"customList"`
 	Progress         Progress        `json:"progress"`
-	Notes            string          `json:"notes"`
-	SpineColor       string          `json:"spineColor"`
-	CreatedAt        string          `json:"createdAt"`
-	UpdatedAt        string          `json:"updatedAt"`
+	// Notes устарело: заметки хранятся в title_notes. Поле оставлено только
+	// для чтения старых бэкапов и переносится в заметки при импорте.
+	Notes      string `json:"notes,omitempty"`
+	SpineColor string `json:"spineColor"`
+	CreatedAt  string `json:"createdAt"`
+	UpdatedAt  string `json:"updatedAt"`
 }
 
 type Note struct {

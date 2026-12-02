@@ -182,7 +182,6 @@
 					totalChapters: progress.totalChapters,
 					totalEpisodes: progress.totalEpisodes
 				},
-				notes: '',
 				spineColor: '',
 				createdAt: '',
 				updatedAt: ''

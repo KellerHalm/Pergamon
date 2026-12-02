@@ -101,7 +101,6 @@ export interface Title {
 	releaseStatus: string;
 	customList: string;
 	progress: Progress;
-	notes: string;
 	spineColor: string;
 	createdAt: string;
 	updatedAt: string;

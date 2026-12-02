@@ -145,6 +145,18 @@ func importJSON(s *store.Store, r io.Reader) (ImportResult, error) {
 		if oldID != 0 {
 			idMap[oldID] = newID
 		}
+		// Старые бэкапы хранили заметку в titles.notes — переносим её в
+		// title_notes, иначе после импорта текст пропал бы из интерфейса.
+		if legacy := strings.TrimSpace(t.Notes); legacy != "" {
+			key := noteKey(newID, "Заметки", legacy)
+			if !noteSet[key] {
+				noteSet[key] = true
+				res.Added++
+				if _, err := s.SaveNote(store.Note{TitleID: newID, Heading: "Заметки", Content: legacy}); err != nil {
+					return res, err
+				}
+			}
+		}
 		if len(rels) > 0 {
 			pending = append(pending, pendingRelations{newID: newID, rels: rels})
 		}
