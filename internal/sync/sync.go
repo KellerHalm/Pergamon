@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 	stdsync "sync"
 	"time"
 
@@ -176,11 +175,24 @@ func (m *Manager) download(c *gowebdav.Client, cfg WebDAVConfig) error {
 	if err != nil {
 		return err
 	}
+	if !isSQLiteFile(data) {
+		return errors.New("remote file is not a valid SQLite database")
+	}
 	tmp := m.dbPath + ".tmp"
 	if err := os.WriteFile(tmp, data, 0644); err != nil {
 		return err
 	}
-	return os.Rename(tmp, m.dbPath)
+	defer os.Remove(tmp)
+	// Замена выполняется через Store: он закроет соединение, уберёт WAL/SHM
+	// старой базы и откроет подменённый файл заново.
+	return m.store.ReplaceFromFile(tmp)
+}
+
+// isSQLiteFile проверяет сигнатуру файла, чтобы не подменить рабочую базу
+// пустым или повреждённым ответом сервера.
+func isSQLiteFile(data []byte) bool {
+	const magic = "SQLite format 3\x00"
+	return len(data) >= len(magic) && string(data[:len(magic)]) == magic
 }
 
 func isAlreadyExists(err error) bool {
@@ -218,19 +230,12 @@ func (m *Manager) ExportSQLite(dest string) error {
 }
 
 func (m *Manager) ImportSQLite(src string) error {
-	in, err := os.Open(src)
+	data, err := os.ReadFile(src)
 	if err != nil {
 		return err
 	}
-	defer in.Close()
-	out, err := os.Create(m.dbPath)
-	if err != nil {
-		return err
+	if !isSQLiteFile(data) {
+		return errors.New("selected file is not a valid SQLite database")
 	}
-	defer out.Close()
-	_, err = io.Copy(out, in)
-	if err != nil {
-		return err
-	}
-	return os.Remove(filepath.Base(src))
+	return m.store.ReplaceFromFile(src)
 }

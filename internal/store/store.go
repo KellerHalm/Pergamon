@@ -2,23 +2,35 @@ package store
 
 import (
 	"database/sql"
+	"io"
+	"os"
 	"strings"
 
 	_ "modernc.org/sqlite"
 )
 
 type Store struct {
-	db *sql.DB
+	db   *sql.DB
+	path string
 }
 
-func Open(path string) (*Store, error) {
+func openDB(path string) (*sql.DB, error) {
 	db, err := sql.Open("sqlite", path+"?_pragma=journal_mode(WAL)&_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)")
 	if err != nil {
 		return nil, err
 	}
 	db.SetMaxOpenConns(1)
-	s := &Store{db: db}
+	return db, nil
+}
+
+func Open(path string) (*Store, error) {
+	db, err := openDB(path)
+	if err != nil {
+		return nil, err
+	}
+	s := &Store{db: db, path: path}
 	if err := s.migrate(); err != nil {
+		db.Close()
 		return nil, err
 	}
 	return s, nil
@@ -33,6 +45,58 @@ func (s *Store) Close() error {
 func (s *Store) Checkpoint() error {
 	_, err := s.db.Exec(`PRAGMA wal_checkpoint(TRUNCATE)`)
 	return err
+}
+
+// ReplaceFromFile закрывает соединение, заменяет файл базы и открывает его
+// заново. Указатель на Store остаётся валидным для всех держателей.
+func (s *Store) ReplaceFromFile(src string) error {
+	// Сначала сбрасываем WAL: если копирование сорвётся, данные не потеряются.
+	if err := s.Checkpoint(); err != nil {
+		return err
+	}
+	if err := s.db.Close(); err != nil {
+		return err
+	}
+	// Файлы WAL/SHM от старой базы не должны пережить подмену.
+	_ = os.Remove(s.path + "-wal")
+	_ = os.Remove(s.path + "-shm")
+
+	if err := copyFile(src, s.path); err != nil {
+		// Пытаемся вернуть рабочее соединение со старой базой.
+		if db, reopenErr := openDB(s.path); reopenErr == nil {
+			s.db = db
+		}
+		return err
+	}
+	db, err := openDB(s.path)
+	if err != nil {
+		return err
+	}
+	s.db = db
+	return nil
+}
+
+func copyFile(src, dst string) error {
+	in, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	tmp := dst + ".replace"
+	out, err := os.Create(tmp)
+	if err != nil {
+		return err
+	}
+	if _, err := io.Copy(out, in); err != nil {
+		out.Close()
+		os.Remove(tmp)
+		return err
+	}
+	if err := out.Close(); err != nil {
+		os.Remove(tmp)
+		return err
+	}
+	return os.Rename(tmp, dst)
 }
 
 func (s *Store) migrate() error {
