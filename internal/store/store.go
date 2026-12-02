@@ -28,6 +28,13 @@ func (s *Store) Close() error {
 	return s.db.Close()
 }
 
+// Checkpoint переносит данные из WAL в основной файл БД, чтобы копия или
+// выгрузка одного файла содержала все закоммиченные изменения.
+func (s *Store) Checkpoint() error {
+	_, err := s.db.Exec(`PRAGMA wal_checkpoint(TRUNCATE)`)
+	return err
+}
+
 func (s *Store) migrate() error {
 	stmts := []string{
 		`CREATE TABLE IF NOT EXISTS titles (

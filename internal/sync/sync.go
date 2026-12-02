@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	stdsync "sync"
 	"time"
 
 	"pergamon/internal/store"
@@ -16,6 +17,7 @@ import (
 type Manager struct {
 	dbPath string
 	store  *store.Store
+	mu     stdsync.Mutex
 }
 
 func NewManager(dbPath string, s *store.Store) *Manager {
@@ -42,6 +44,11 @@ func (m *Manager) TestConnection(cfg WebDAVConfig) error {
 }
 
 func (m *Manager) SyncNow() (SyncResult, error) {
+	// Синхронизация меняет файл базы, поэтому два запуска одновременно
+	// (например, старт приложения и кнопка в настройках) недопустимы.
+	m.mu.Lock()
+	defer m.mu.Unlock()
+
 	res := SyncResult{Time: time.Now().Format(time.RFC3339)}
 	cfg, err := m.loadConfig()
 	if err != nil {
@@ -127,11 +134,21 @@ func (m *Manager) remotePath(cfg WebDAVConfig) string {
 }
 
 func (m *Manager) localModTime() time.Time {
-	st, err := os.Stat(m.dbPath)
-	if err != nil {
-		return time.Time{}
+	// В режиме WAL свежие транзакции могут жить в -wal, поэтому берём самый
+	// поздний mtime из файлов базы, чтобы не скачать облако поверх свежих данных.
+	var latest time.Time
+	// -shm не учитываем: он обновляется и при чтении и давал бы ложные
+	// «свежие» отметки времени.
+	for _, p := range []string{m.dbPath, m.dbPath + "-wal"} {
+		st, err := os.Stat(p)
+		if err != nil {
+			continue
+		}
+		if st.ModTime().After(latest) {
+			latest = st.ModTime()
+		}
 	}
-	return st.ModTime()
+	return latest
 }
 
 func (m *Manager) remoteModTime(c *gowebdav.Client, cfg WebDAVConfig) (time.Time, error) {
@@ -143,6 +160,10 @@ func (m *Manager) remoteModTime(c *gowebdav.Client, cfg WebDAVConfig) (time.Time
 }
 
 func (m *Manager) upload(c *gowebdav.Client, cfg WebDAVConfig) error {
+	// Без checkpoint файл pergamon.db может не содержать изменений из WAL.
+	if err := m.store.Checkpoint(); err != nil {
+		return err
+	}
 	data, err := os.ReadFile(m.dbPath)
 	if err != nil {
 		return err
@@ -178,6 +199,10 @@ func (m *Manager) ImportJSON(r io.Reader) (ImportResult, error) {
 }
 
 func (m *Manager) ExportSQLite(dest string) error {
+	// Копируем консистентный файл: сначала сбрасываем WAL.
+	if err := m.store.Checkpoint(); err != nil {
+		return err
+	}
 	src, err := os.Open(m.dbPath)
 	if err != nil {
 		return err
