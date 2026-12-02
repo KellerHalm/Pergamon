@@ -36,6 +36,9 @@
 
 	async function saveWebDAV() {
 		await syncApi.saveConfig(webdav);
+		// Сервер не возвращает пароль обратно — запоминаем лишь факт его наличия.
+		if (webdav.password) webdav.hasPassword = true;
+		webdav.password = '';
 		syncResult = 'Настройки сохранены';
 		setTimeout(() => (syncResult = ''), 3000);
 	}
@@ -134,7 +137,12 @@
 				</div>
 				<div class="field">
 					<span class="label">Пароль приложения</span>
-					<input class="input" type="password" placeholder="OAuth-токен или пароль" bind:value={webdav.password} />
+					<input
+						class="input"
+						type="password"
+						placeholder={webdav.hasPassword ? '•••••••• (сохранён)' : 'OAuth-токен или пароль'}
+						bind:value={webdav.password}
+					/>
 				</div>
 			</div>
 			<div class="field">

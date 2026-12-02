@@ -28,6 +28,9 @@ type WebDAVConfig struct {
 	Username  string `json:"username"`
 	Password  string `json:"password"`
 	RemoteDir string `json:"remoteDir"`
+	// HasPassword заполняется только при чтении конфигурации: сам пароль
+	// во фронтенд не возвращается.
+	HasPassword bool `json:"hasPassword,omitempty"`
 }
 
 type SyncResult struct {
@@ -38,7 +41,7 @@ type SyncResult struct {
 }
 
 func (m *Manager) TestConnection(cfg WebDAVConfig) error {
-	c := client(cfg)
+	c := client(m.withStoredPassword(cfg))
 	return c.Connect()
 }
 
@@ -102,10 +105,16 @@ func (m *Manager) loadConfig() (WebDAVConfig, error) {
 }
 
 func (m *Manager) SaveConfig(cfg WebDAVConfig) error {
+	// Пустой пароль означает «оставить сохранённый»: фронтенд его не получает
+	// и не может отправить обратно неизменённым.
+	password := cfg.Password
+	if password == "" {
+		password, _ = m.store.GetSetting("webdav_pass")
+	}
 	sets := map[string]string{
 		"webdav_url":        cfg.URL,
 		"webdav_user":       cfg.Username,
-		"webdav_pass":       cfg.Password,
+		"webdav_pass":       password,
 		"webdav_remote_dir": cfg.RemoteDir,
 	}
 	for k, v := range sets {
@@ -117,7 +126,22 @@ func (m *Manager) SaveConfig(cfg WebDAVConfig) error {
 }
 
 func (m *Manager) GetConfig() (WebDAVConfig, error) {
-	return m.loadConfig()
+	cfg, err := m.loadConfig()
+	if err != nil {
+		return cfg, err
+	}
+	cfg.HasPassword = cfg.Password != ""
+	cfg.Password = ""
+	return cfg, nil
+}
+
+// withStoredPassword подставляет сохранённый пароль, если вызывающий код его
+// не передал (например, при проверке соединения из настроек).
+func (m *Manager) withStoredPassword(cfg WebDAVConfig) WebDAVConfig {
+	if cfg.Password == "" {
+		cfg.Password, _ = m.store.GetSetting("webdav_pass")
+	}
+	return cfg
 }
 
 func client(cfg WebDAVConfig) *gowebdav.Client {

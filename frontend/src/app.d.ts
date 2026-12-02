@@ -227,6 +227,7 @@ export interface WebDAVConfig {
 	username: string;
 	password: string;
 	remoteDir: string;
+	hasPassword?: boolean;
 }
 
 export {};
