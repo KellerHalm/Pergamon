@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import RichEditor from '$lib/components/RichEditor.svelte';
 	import { titlesApi, notesApi } from '$lib/api';
+	import { sanitizeHtml } from '$lib/sanitize';
 	import type { Note, Title } from '../../../../app.d';
 	import ArrowLeft from 'lucide-svelte/icons/arrow-left';
 	import Plus from 'lucide-svelte/icons/plus';
@@ -148,7 +149,7 @@
 					</div>
 					{#if n.content}
 						<div class="note-content">
-							{@html n.content}
+							{@html sanitizeHtml(n.content)}
 						</div>
 					{/if}
 				</article>
