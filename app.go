@@ -234,18 +234,7 @@ func (a *App) UploadCoverFromURL(url string) (string, error) {
 }
 
 func (a *App) CoverDataURL(filename string) (string, error) {
-	data, err := cover.ReadBytes(a.coverDir, filename)
-	if err != nil || data == nil {
-		return "", nil
-	}
-	mime := "image/png"
-	switch {
-	case strings.HasSuffix(strings.ToLower(filename), ".jpg"), strings.HasSuffix(strings.ToLower(filename), ".jpeg"):
-		mime = "image/jpeg"
-	case strings.HasSuffix(strings.ToLower(filename), ".gif"):
-		mime = "image/gif"
-	}
-	return "data:" + mime + ";base64," + base64.StdEncoding.EncodeToString(data), nil
+	return cover.DataURL(a.coverDir, filename), nil
 }
 
 func (a *App) CoverColor(filename string) string {

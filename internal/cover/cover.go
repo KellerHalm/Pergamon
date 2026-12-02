@@ -2,6 +2,7 @@ package cover
 
 import (
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"errors"
 	"image"
@@ -12,7 +13,9 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -118,6 +121,57 @@ func ReadBytes(coverDir, coverFile string) ([]byte, error) {
 		return nil, nil
 	}
 	return os.ReadFile(filepath.Join(coverDir, coverFile))
+}
+
+var (
+	dataURLCacheMu sync.Mutex
+	dataURLCache   = make(map[string]string)
+)
+
+// dataURLCacheMax ограничивает кэш, чтобы он не рос вместе с библиотекой.
+const dataURLCacheMax = 512
+
+// DataURL возвращает изображение как data URL и кэширует результат. Ключ
+// учитывает mtime и размер, поэтому заменённый файл обложки перечитается.
+func DataURL(coverDir, coverFile string) string {
+	if coverFile == "" {
+		return ""
+	}
+	full := filepath.Join(coverDir, coverFile)
+	st, err := os.Stat(full)
+	if err != nil {
+		return ""
+	}
+	key := coverFile + "\x00" + strconv.FormatInt(st.ModTime().UnixNano(), 10) + "\x00" + strconv.FormatInt(st.Size(), 10)
+	dataURLCacheMu.Lock()
+	cached, ok := dataURLCache[key]
+	dataURLCacheMu.Unlock()
+	if ok {
+		return cached
+	}
+
+	data, err := os.ReadFile(full)
+	if err != nil || data == nil {
+		return ""
+	}
+	mime := "image/png"
+	switch strings.ToLower(filepath.Ext(coverFile)) {
+	case ".jpg", ".jpeg":
+		mime = "image/jpeg"
+	case ".gif":
+		mime = "image/gif"
+	case ".webp":
+		mime = "image/webp"
+	}
+	value := "data:" + mime + ";base64," + base64.StdEncoding.EncodeToString(data)
+
+	dataURLCacheMu.Lock()
+	if len(dataURLCache) >= dataURLCacheMax {
+		dataURLCache = make(map[string]string)
+	}
+	dataURLCache[key] = value
+	dataURLCacheMu.Unlock()
+	return value
 }
 
 func toHex(r, g, b uint64) string {
