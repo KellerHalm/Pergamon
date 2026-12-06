@@ -367,17 +367,19 @@ import { tick } from 'svelte';
 	<div class="loading">Тайтл не найден</div>
 {:else}
 	<div class="page">
-		<div class="back">
-			<button class="btn" onclick={() => history.back()}>
+		<div class="top-actions">
+			<button class="btn btn-ghost" onclick={() => history.back()}>
 				<ArrowLeft size={16} />
 				Назад
 			</button>
-			<button class="btn" onclick={startEdit}><Edit size={14} /> Редактировать</button>
-			<button class="btn" onclick={() => goto(`/title/${id}/notes`)}>
-				<NotebookPen size={14} />
-				Заметки
-			</button>
-			<button class="btn btn-danger" onclick={deleteTitle}><Trash2 size={14} /> Удалить</button>
+			<div class="action-group">
+				<button class="btn" onclick={startEdit}><Edit size={14} /> Редактировать</button>
+				<button class="btn" onclick={() => goto(`/title/${id}/notes`)}>
+					<NotebookPen size={14} />
+					Заметки
+				</button>
+				<button class="btn btn-danger" onclick={deleteTitle}><Trash2 size={14} /> Удалить</button>
+			</div>
 		</div>
 
 		{#if editing}
@@ -652,7 +654,10 @@ import { tick } from 'svelte';
 				</div>
 				<div class="header-info">
 					<div class="type-badge">{typeLabel(title.type)} · {categoryLabel(title.category)}</div>
-					<h1 class="detail-title">{title.names.map((n: any) => n.value).join(' / ')}</h1>
+					<h1 class="detail-title">{displayName(title.names)}</h1>
+					{#if title.names.length > 1}
+						<div class="alt-names">{title.names.slice(1).map((n: any) => n.value).join(' · ')}</div>
+					{/if}
 					{#if creatorEntries().length > 0}
 						<div class="creators">
 							{#each creatorEntries() as entry, i}{#if i > 0}{", "}{/if}{#if entry.href}<a class="creator-link" href={entry.href}>{entry.label}</a>{:else}{entry.label}{/if}{/each}
@@ -903,7 +908,7 @@ import { tick } from 'svelte';
 
 <style>
 	.page {
-		max-width: 960px;
+		max-width: 1080px;
 		margin: 0 auto;
 	}
 	.loading {
@@ -911,63 +916,87 @@ import { tick } from 'svelte';
 		padding: 60px;
 		color: var(--text-dim);
 	}
-	.back {
+	.top-actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 24px;
+		flex-wrap: wrap;
+	}
+	.action-group {
 		display: flex;
 		gap: 8px;
-		margin-bottom: 20px;
 		flex-wrap: wrap;
+	}
+	.btn-ghost {
+		background: transparent;
+		color: var(--text-dim);
+	}
+	.btn-ghost:hover {
+		color: var(--text);
 	}
 
 	.detail-header {
 		display: flex;
-		gap: 24px;
-		margin-bottom: 24px;
+		gap: 32px;
+		margin-bottom: 28px;
+		padding-bottom: 28px;
+		border-bottom: 1px solid var(--border);
 	}
 	.poster {
-		width: 200px;
+		width: 220px;
 		flex-shrink: 0;
 	}
 	.poster img {
 		width: 100%;
-		border-radius: var(--radius);
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--border);
 		box-shadow: var(--shadow);
 	}
 	.poster-placeholder {
 		width: 100%;
 		aspect-ratio: 2 / 3;
-		border-radius: var(--radius);
-		background: var(--bg-elev-2);
+		border-radius: var(--radius-lg);
+		background: linear-gradient(135deg, var(--accent-soft), var(--bg-elev-2));
+		border: 1px solid var(--border);
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		font-size: 64px;
 		font-weight: 800;
-		color: var(--accent);
+		color: var(--accent-strong);
 	}
 	.header-info {
 		flex: 1;
 		min-width: 0;
+		padding-top: 4px;
 	}
 	.type-badge {
-		font-size: 12px;
-		color: var(--text-dim);
-		margin-bottom: 4px;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		font-size: 12.5px;
+		font-weight: 600;
+		color: var(--accent-strong);
+		margin-bottom: 8px;
 	}
 	.detail-title {
-		font-size: 24px;
+		font-size: 34px;
 		font-weight: 700;
-		line-height: 1.3;
+		line-height: 1.15;
 		margin-bottom: 6px;
 	}
-	.creators {
-		font-size: 13px;
-		color: var(--text-dim);
+	.alt-names {
+		font-size: 14px;
+		color: var(--text-faint);
+		line-height: 1.5;
 		margin-bottom: 10px;
 	}
+	.creators {
+		font-size: 14px;
+		color: var(--text-dim);
+		margin-bottom: 14px;
+	}
 	.creator-link {
-		color: var(--accent);
+		color: var(--accent-strong);
 		text-decoration: none;
 	}
 	.creator-link:hover {
@@ -975,13 +1004,13 @@ import { tick } from 'svelte';
 	}
 	.badges {
 		display: flex;
-		gap: 6px;
-		margin-bottom: 10px;
+		gap: 8px;
+		margin-bottom: 14px;
 		flex-wrap: wrap;
 	}
 	.badge.score {
-		background: rgba(245, 166, 35, 0.15);
-		color: #f5a623;
+		background: var(--accent-soft);
+		color: var(--accent-strong);
 	}
 	.badge.dim {
 		background: var(--bg-elev-2);
@@ -1019,7 +1048,7 @@ import { tick } from 'svelte';
 		background: var(--bg-elev-2);
 	}
 	.menu-item.active {
-		color: var(--accent);
+		color: var(--accent-strong);
 		font-weight: 600;
 	}
 	.dot {
@@ -1037,17 +1066,24 @@ import { tick } from 'svelte';
 	}
 
 	.section {
-		margin-bottom: 22px;
+		margin-bottom: 28px;
+		padding-top: 24px;
+		border-top: 1px solid var(--border);
+	}
+	.section:first-of-type {
+		border-top: none;
+		padding-top: 0;
 	}
 	.section h3 {
-		font-size: 16px;
-		font-weight: 600;
-		margin-bottom: 10px;
+		font-size: 18px;
+		font-weight: 700;
+		margin-bottom: 14px;
 	}
 	.synopsis {
 		color: var(--text-dim);
-		line-height: 1.6;
-		font-size: 14px;
+		line-height: 1.7;
+		font-size: 14.5px;
+		max-width: 78ch;
 	}
 
 	.strip {
@@ -1199,19 +1235,23 @@ import { tick } from 'svelte';
 
 	.progress-grid {
 		display: flex;
-		gap: 16px;
+		gap: 12px;
 		flex-wrap: wrap;
 	}
 	.prog-block {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 6px;
+		gap: 8px;
+		min-width: 132px;
+		padding: 14px 18px;
+		background: var(--bg-elev);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
 	}
 	.prog-name {
 		font-size: 12px;
 		color: var(--text-dim);
-		text-transform: uppercase;
 	}
 	.prog-controls {
 		display: flex;
@@ -1241,27 +1281,28 @@ import { tick } from 'svelte';
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 118px;
+		width: 128px;
 		aspect-ratio: 2 / 3;
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 		overflow: hidden;
 		border: 1px solid var(--border);
 		background: var(--bg-elev-2);
+		box-shadow: var(--shadow);
 	}
 	.rel-poster img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		display: block;
-		transition: transform 0.15s;
+		transition: transform 0.25s ease;
 	}
 	.rel-card:hover .rel-poster img {
-		transform: scale(1.05);
+		transform: scale(1.04);
 	}
 	.rel-ph {
 		font-size: 40px;
 		font-weight: 800;
-		color: var(--accent);
+		color: var(--accent-strong);
 	}
 	.rel-label {
 		position: absolute;
@@ -1271,8 +1312,7 @@ import { tick } from 'svelte';
 		padding: 3px 6px;
 		font-size: 10px;
 		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		letter-spacing: 0.02em;
 		border: 1px solid transparent;
 		border-radius: 6px;
 		text-align: center;
@@ -1295,11 +1335,13 @@ import { tick } from 'svelte';
 
 	.edit-panel {
 		background: var(--bg-elev);
-		border-radius: var(--radius);
-		padding: 20px 24px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		padding: 24px 28px;
 	}
 	.edit-panel h2 {
-		margin-bottom: 16px;
+		font-size: 22px;
+		margin-bottom: 20px;
 	}
 	.form-row {
 		display: grid;
@@ -1328,9 +1370,8 @@ import { tick } from 'svelte';
 	}
 	.rel-group {
 		display: block;
-		font-size: 11px;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		font-size: 12px;
+		font-weight: 600;
 		color: var(--text-dim);
 		margin-bottom: 6px;
 	}
@@ -1375,9 +1416,8 @@ import { tick } from 'svelte';
 		gap: 4px;
 	}
 	.prog-label {
-		font-size: 11px;
+		font-size: 12px;
 		color: var(--text-dim);
-		text-transform: uppercase;
 	}
 	.prog-row {
 		display: flex;
@@ -1396,6 +1436,15 @@ import { tick } from 'svelte';
 	}
 
 	@media (max-width: 640px) {
+		.top-actions {
+			align-items: stretch;
+		}
+		.action-group {
+			width: 100%;
+		}
+		.action-group .btn {
+			flex: 1;
+		}
 		.detail-header {
 			flex-direction: column;
 			align-items: center;
@@ -1403,6 +1452,14 @@ import { tick } from 'svelte';
 		}
 		.poster {
 			width: 160px;
+		}
+		.detail-title {
+			font-size: 26px;
+		}
+		.badges,
+		.genre-list,
+		.tag-list {
+			justify-content: center;
 		}
 		.form-row {
 			grid-template-columns: 1fr;

@@ -3,6 +3,7 @@
 	import { studiosApi } from '$lib/api';
 	import { displayName } from '$lib/constants';
 	import Plus from 'lucide-svelte/icons/plus';
+	import Building2 from 'lucide-svelte/icons/building-2';
 	import { onMount } from 'svelte';
 
 	let studios = $state<any[]>([]);
@@ -64,7 +65,7 @@
 		<div class="empty">Загрузка…</div>
 	{:else if studios.length === 0}
 		<div class="empty">
-			<div class="empty-icon">🏢</div>
+			<div class="empty-icon"><Building2 size={26} /></div>
 			<h2>Студий пока нет</h2>
 			<p>Создайте первую студию и привяжите её к тайтлам.</p>
 			<a href="/studio/add" class="btn btn-primary">Добавить студию</a>
@@ -80,27 +81,28 @@
 
 <style>
 	.page {
-		max-width: 1400px;
+		max-width: 1520px;
 		margin: 0 auto;
 	}
 	.topbar {
 		display: flex;
 		align-items: baseline;
-		gap: 14px;
-		margin-bottom: 18px;
+		gap: 12px;
+		margin-bottom: 20px;
 	}
 	h1 {
-		font-size: 26px;
+		font-size: 30px;
 		font-weight: 700;
+		line-height: 1.15;
 	}
 	.count {
-		color: var(--text-faint);
+		color: var(--text-dim);
 		font-size: 13px;
 	}
 	.toolbar {
 		display: flex;
 		gap: 8px;
-		margin-bottom: 14px;
+		margin-bottom: 20px;
 		justify-content: space-between;
 		align-items: center;
 		flex-wrap: wrap;
@@ -111,30 +113,40 @@
 	}
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-		gap: 18px;
+		grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+		gap: 26px 18px;
 	}
 	.empty {
 		text-align: center;
-		padding: 60px 20px;
+		padding: 70px 20px;
 		color: var(--text-dim);
 	}
 	.empty-icon {
-		font-size: 56px;
-		margin-bottom: 12px;
+		width: 56px;
+		height: 56px;
+		border-radius: 16px;
+		display: grid;
+		place-items: center;
+		margin: 0 auto 16px;
+		background: var(--accent-soft);
+		color: var(--accent-strong);
 	}
 	.empty h2 {
 		color: var(--text);
-		margin-bottom: 6px;
+		font-size: 20px;
+		margin-bottom: 8px;
 	}
 	.empty p {
-		margin-bottom: 18px;
+		margin-bottom: 20px;
 	}
 
 	@media (max-width: 640px) {
+		h1 {
+			font-size: 24px;
+		}
 		.grid {
-			grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-			gap: 12px;
+			grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+			gap: 18px 12px;
 		}
 	}
 </style>

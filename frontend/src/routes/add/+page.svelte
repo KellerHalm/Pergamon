@@ -486,25 +486,28 @@
 
 <style>
 	.page {
-		max-width: 720px;
+		max-width: 760px;
 		margin: 0 auto;
 	}
 	h1 {
-		font-size: 24px;
-		margin-bottom: 20px;
+		font-size: 30px;
+		font-weight: 700;
+		line-height: 1.15;
+		margin-bottom: 22px;
 	}
 	.error {
 		background: rgba(224, 72, 77, 0.12);
 		color: #e0484d;
-		padding: 10px 14px;
+		padding: 11px 14px;
 		border-radius: var(--radius-sm);
-		margin-bottom: 14px;
+		margin-bottom: 16px;
 		font-size: 13px;
 	}
 	.form {
 		background: var(--bg-elev);
-		padding: 20px 24px;
-		border-radius: var(--radius);
+		border: 1px solid var(--border);
+		padding: 24px 28px;
+		border-radius: var(--radius-lg);
 	}
 	.form-row {
 		display: grid;
@@ -563,9 +566,10 @@
 		margin-bottom: 8px;
 	}
 	.cover-preview {
-		width: 120px;
-		height: 170px;
+		width: 124px;
+		height: 176px;
 		border-radius: var(--radius);
+		border: 1px solid var(--border);
 		overflow: hidden;
 		flex-shrink: 0;
 		background: var(--bg-elev-2);
@@ -602,7 +606,7 @@
 		height: 112px;
 		object-fit: cover;
 		display: block;
-		border-radius: 6px;
+		border-radius: 8px;
 		border: 1px solid var(--border);
 	}
 	.thumb-actions {
@@ -622,9 +626,8 @@
 		gap: 4px;
 	}
 	.prog-label {
-		font-size: 11px;
+		font-size: 12px;
 		color: var(--text-dim);
-		text-transform: uppercase;
 	}
 	.prog-row {
 		display: flex;

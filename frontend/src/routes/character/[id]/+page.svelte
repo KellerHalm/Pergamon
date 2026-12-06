@@ -227,7 +227,7 @@
 
 <style>
 	.page {
-		max-width: 960px;
+		max-width: 1080px;
 		margin: 0 auto;
 	}
 	.loading {
@@ -238,81 +238,92 @@
 	.back {
 		display: flex;
 		gap: 8px;
-		margin-bottom: 20px;
+		margin-bottom: 24px;
 		flex-wrap: wrap;
 	}
 
 	.detail-header {
 		display: flex;
-		gap: 24px;
-		margin-bottom: 24px;
+		gap: 32px;
+		margin-bottom: 28px;
+		padding-bottom: 28px;
+		border-bottom: 1px solid var(--border);
 	}
 	.poster {
-		width: 200px;
+		width: 220px;
 		flex-shrink: 0;
 	}
 	.poster img {
 		width: 100%;
-		border-radius: var(--radius);
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--border);
 		box-shadow: var(--shadow);
 	}
 	.poster-placeholder {
 		width: 100%;
 		aspect-ratio: 2 / 3;
-		border-radius: var(--radius);
-		background: var(--bg-elev-2);
+		border-radius: var(--radius-lg);
+		background: linear-gradient(135deg, var(--accent-soft), var(--bg-elev-2));
+		border: 1px solid var(--border);
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		font-size: 64px;
 		font-weight: 800;
-		color: var(--accent);
+		color: var(--accent-strong);
 	}
 	.header-info {
 		flex: 1;
 		min-width: 0;
+		padding-top: 4px;
 	}
 	.type-badge {
-		font-size: 12px;
-		color: var(--text-dim);
-		margin-bottom: 4px;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		font-size: 12.5px;
+		font-weight: 600;
+		color: var(--accent-strong);
+		margin-bottom: 8px;
 	}
 	.detail-title {
-		font-size: 24px;
+		font-size: 34px;
 		font-weight: 700;
-		line-height: 1.3;
-		margin-bottom: 6px;
+		line-height: 1.15;
+		margin-bottom: 8px;
 	}
 	.age {
-		font-size: 14px;
+		font-size: 14.5px;
 		color: var(--text-dim);
 		margin-bottom: 6px;
 	}
 	.in-titles {
-		font-size: 13px;
+		font-size: 13.5px;
 		color: var(--text-faint);
 	}
 
 	.section {
-		margin-bottom: 22px;
+		margin-bottom: 28px;
+		padding-top: 24px;
+		border-top: 1px solid var(--border);
+	}
+	.section:first-of-type {
+		border-top: none;
+		padding-top: 0;
 	}
 	.section h3 {
-		font-size: 16px;
-		font-weight: 600;
-		margin-bottom: 10px;
+		font-size: 18px;
+		font-weight: 700;
+		margin-bottom: 14px;
 	}
 	.synopsis {
 		color: var(--text-dim);
-		line-height: 1.6;
-		font-size: 14px;
+		line-height: 1.7;
+		font-size: 14.5px;
 	}
 
 	.fields-list {
 		background: var(--bg-elev);
+		border: 1px solid var(--border);
 		border-radius: var(--radius);
-		padding: 6px 16px;
+		padding: 6px 18px;
 	}
 	.field-row {
 		display: flex;
@@ -350,27 +361,28 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 118px;
+		width: 128px;
 		aspect-ratio: 2 / 3;
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 		overflow: hidden;
 		border: 1px solid var(--border);
 		background: var(--bg-elev-2);
+		box-shadow: var(--shadow);
 	}
 	.rel-poster img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		display: block;
-		transition: transform 0.15s;
+		transition: transform 0.25s ease;
 	}
 	.rel-card:hover .rel-poster img {
-		transform: scale(1.05);
+		transform: scale(1.04);
 	}
 	.rel-ph {
 		font-size: 40px;
 		font-weight: 800;
-		color: var(--accent);
+		color: var(--accent-strong);
 	}
 	.rel-name {
 		position: absolute;

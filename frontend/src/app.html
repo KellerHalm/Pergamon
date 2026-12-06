@@ -9,8 +9,8 @@
 				try {
 					const t = localStorage.getItem('theme') || 'dark';
 					document.documentElement.setAttribute('data-theme', t);
-					const a = localStorage.getItem('accent') || '#7c5cff';
-					document.documentElement.style.setProperty('--accent', a);
+					const a = localStorage.getItem('accent');
+					if (a) document.documentElement.style.setProperty('--accent', a);
 				} catch (e) {}
 			};
 			applyTheme();

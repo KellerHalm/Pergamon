@@ -314,19 +314,17 @@
 	}
 	.form {
 		background: var(--bg-elev);
-		padding: 20px 24px;
-		border-radius: var(--radius);
+		border: 1px solid var(--border);
+		padding: 24px 28px;
+		border-radius: var(--radius-lg);
 	}
 	.field {
 		margin-bottom: 14px;
 	}
 	.label {
-		display: block;
-		font-size: 12px;
+		font-size: 12.5px;
+		font-weight: 600;
 		color: var(--text-dim);
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		margin-bottom: 6px;
 	}
 	.row-2 {
 		display: flex;
@@ -369,9 +367,10 @@
 		margin-bottom: 8px;
 	}
 	.cover-preview {
-		width: 120px;
-		height: 170px;
+		width: 124px;
+		height: 176px;
 		border-radius: var(--radius);
+		border: 1px solid var(--border);
 		overflow: hidden;
 		flex-shrink: 0;
 		background: var(--bg-elev-2);
@@ -408,7 +407,7 @@
 		height: 112px;
 		object-fit: cover;
 		display: block;
-		border-radius: 6px;
+		border-radius: 8px;
 		border: 1px solid var(--border);
 	}
 	.thumb-actions {

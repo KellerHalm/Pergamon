@@ -85,10 +85,10 @@
 		flex-direction: column;
 		text-decoration: none;
 		color: inherit;
-		transition: transform 0.12s;
+		transition: transform 0.18s ease;
 	}
 	.card.grid:hover {
-		transform: translateY(-3px);
+		transform: translateY(-2px);
 	}
 
 	.poster {
@@ -97,6 +97,7 @@
 		border-radius: var(--radius);
 		overflow: hidden;
 		background: var(--bg-elev);
+		border: 1px solid var(--border);
 		box-shadow: var(--shadow);
 		position: relative;
 	}
@@ -106,84 +107,95 @@
 		height: 100%;
 		object-fit: cover;
 	}
+	.poster img {
+		transition: transform 0.35s ease;
+	}
+	.card.grid:hover .poster img {
+		transform: scale(1.025);
+	}
 	.poster-placeholder {
 		width: 100%;
 		height: 100%;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 42px;
+		font-size: 40px;
 		font-weight: 800;
 		background: linear-gradient(135deg, var(--accent-soft), var(--bg-elev-2));
-		color: var(--accent);
+		color: var(--accent-strong);
 	}
 	.poster-placeholder.sm {
 		font-size: 20px;
 	}
 	.status-dot {
 		position: absolute;
-		top: 8px;
-		right: 8px;
-		width: 12px;
-		height: 12px;
+		top: 9px;
+		right: 9px;
+		width: 11px;
+		height: 11px;
 		border-radius: 50%;
-		border: 2px solid var(--bg);
+		border: 2px solid var(--bg-elev);
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 	}
 	.release-badge {
 		position: absolute;
-		top: 8px;
-		left: 8px;
-		padding: 2px 8px;
+		top: 9px;
+		left: 9px;
+		padding: 3px 8px;
 		border-radius: 99px;
 		font-size: 10px;
 		font-weight: 700;
 		color: #fff;
 		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 	}
 
 	.info {
-		padding: 8px 2px 0;
+		padding: 10px 2px 0;
 	}
 	.title-text {
-		font-size: 13px;
+		font-size: 14px;
 		font-weight: 600;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
+		line-clamp: 2;
 		-webkit-box-orient: vertical;
-		line-height: 1.3;
+		line-height: 1.35;
 	}
 	.meta {
 		display: flex;
+		align-items: center;
 		gap: 8px;
-		margin-top: 4px;
-		font-size: 11px;
+		margin-top: 5px;
+		font-size: 12px;
 		color: var(--text-dim);
 		flex-wrap: wrap;
 	}
 	.score {
-		color: #f5a623;
-		font-weight: 600;
+		color: var(--accent-strong);
+		font-weight: 700;
 	}
 
 	.card.list {
 		flex-direction: row;
 		align-items: center;
-		gap: 12px;
-		padding: 10px;
-		border-radius: var(--radius);
+		gap: 14px;
+		padding: 10px 12px;
+		border-radius: var(--radius-sm);
 		background: var(--bg-elev);
-		transition: background 0.12s;
+		border: 1px solid var(--border);
+		transition: background 0.15s ease, border-color 0.15s ease;
 	}
 	.card.list:hover {
-		background: var(--bg-elev-2);
+		background: var(--surface-hover);
+		border-color: var(--text-faint);
 	}
 	.poster-mini {
-		width: 40px;
-		height: 56px;
-		border-radius: 6px;
+		width: 44px;
+		height: 62px;
+		border-radius: 8px;
 		overflow: hidden;
 		flex-shrink: 0;
 		background: var(--bg-elev-2);
@@ -193,7 +205,7 @@
 		min-width: 0;
 	}
 	.badge-sm {
-		padding: 1px 7px;
+		padding: 2px 8px;
 		border-radius: 99px;
 		font-size: 10px;
 		font-weight: 600;

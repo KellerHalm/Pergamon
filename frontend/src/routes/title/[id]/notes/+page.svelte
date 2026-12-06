@@ -160,25 +160,25 @@
 
 <style>
 	.page {
-		max-width: 960px;
+		max-width: 900px;
 		margin: 0 auto;
 	}
 	.top {
 		display: flex;
 		justify-content: space-between;
 		gap: 8px;
-		margin-bottom: 20px;
+		margin-bottom: 24px;
 		flex-wrap: wrap;
 	}
 	.head {
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		color: var(--accent);
+		color: var(--accent-strong);
 		margin-bottom: 4px;
 	}
 	.head h1 {
-		font-size: 22px;
+		font-size: 30px;
 		font-weight: 700;
 		color: var(--text);
 	}
@@ -192,8 +192,8 @@
 	}
 	.subtitle {
 		color: var(--text-dim);
-		font-size: 13px;
-		margin-bottom: 20px;
+		font-size: 14px;
+		margin-bottom: 24px;
 	}
 	.loading {
 		text-align: center;
@@ -203,23 +203,24 @@
 
 	.edit-panel {
 		background: var(--bg-elev);
-		border-radius: var(--radius);
-		padding: 20px 24px;
-		margin-bottom: 22px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		padding: 24px 28px;
+		margin-bottom: 24px;
 	}
 	.edit-panel h2 {
-		margin-bottom: 16px;
+		font-size: 20px;
+		margin-bottom: 18px;
 	}
 	.field {
 		margin-bottom: 14px;
 	}
 	.label {
 		display: block;
-		font-size: 12px;
+		font-size: 12.5px;
+		font-weight: 600;
 		color: var(--text-dim);
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		margin-bottom: 6px;
+		margin-bottom: 5px;
 	}
 	.edit-actions {
 		display: flex;
@@ -232,11 +233,12 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 12px;
-		padding: 60px 20px;
+		gap: 14px;
+		padding: 64px 20px;
 		color: var(--text-dim);
 		background: var(--bg-elev);
-		border-radius: var(--radius);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
 	}
 	.empty p {
 		font-size: 15px;
@@ -245,26 +247,27 @@
 	.notes {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
+		gap: 14px;
 	}
 	.note {
 		background: var(--bg-elev);
-		border-radius: var(--radius);
-		padding: 16px 20px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		padding: 20px 24px;
 	}
 	.note-head {
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-start;
 		gap: 10px;
-		margin-bottom: 8px;
+		margin-bottom: 10px;
 	}
 	.note-meta h3 {
-		font-size: 16px;
-		font-weight: 600;
+		font-size: 17px;
+		font-weight: 700;
 	}
 	.date {
-		font-size: 12px;
+		font-size: 12.5px;
 		color: var(--text-faint, var(--text-dim));
 	}
 	.note-actions {
@@ -278,9 +281,9 @@
 		min-width: 30px;
 	}
 	.note-content {
-		color: var(--text);
-		font-size: 14px;
-		line-height: 1.6;
+		color: var(--text-dim);
+		font-size: 14.5px;
+		line-height: 1.7;
 		word-break: break-word;
 	}
 	.note-content :global(p) {

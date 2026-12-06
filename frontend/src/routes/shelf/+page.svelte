@@ -258,11 +258,12 @@
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		margin-bottom: 16px;
+		margin-bottom: 18px;
 	}
 	h1 {
-		font-size: 24px;
+		font-size: 30px;
 		font-weight: 700;
+		line-height: 1.15;
 	}
 	.empty-sm {
 		text-align: center;
@@ -276,8 +277,9 @@
 	.add-shelf {
 		display: flex;
 		gap: 8px;
-		margin-bottom: 16px;
+		margin-bottom: 18px;
 		background: var(--bg-elev);
+		border: 1px solid var(--border);
 		padding: 14px;
 		border-radius: var(--radius);
 	}
@@ -299,6 +301,7 @@
 		padding: 8px 14px;
 		border-radius: var(--radius-sm);
 		background: var(--bg-elev);
+		border: 1px solid var(--border);
 		font-size: 13px;
 		font-weight: 500;
 		color: var(--text-dim);
@@ -308,8 +311,10 @@
 		color: var(--text);
 	}
 	.tab.active {
-		background: var(--accent);
-		color: #fff;
+		background: var(--accent-soft);
+		border-color: transparent;
+		color: var(--accent-strong);
+		font-weight: 600;
 	}
 	.tab.main {
 		font-weight: 600;
@@ -483,9 +488,10 @@
 		flex-direction: column;
 		gap: 10px;
 		background: var(--bg-elev);
-		border-radius: var(--radius);
-		padding: 16px;
-		box-shadow: var(--shadow);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		padding: 18px;
+		box-shadow: var(--shadow-lg, var(--shadow));
 	}
 	.picker-head {
 		display: flex;
@@ -519,8 +525,8 @@
 		filter: brightness(1.15);
 	}
 	.picker-row.sel {
-		background: var(--accent);
-		color: #fff;
+		background: var(--accent-soft);
+		color: var(--accent-strong);
 	}
 	.pick-check {
 		width: 14px;

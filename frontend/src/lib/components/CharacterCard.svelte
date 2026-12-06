@@ -39,10 +39,10 @@
 		flex-direction: column;
 		text-decoration: none;
 		color: inherit;
-		transition: transform 0.12s;
+		transition: transform 0.18s ease;
 	}
 	.card:hover {
-		transform: translateY(-3px);
+		transform: translateY(-2px);
 	}
 	.poster {
 		width: 100%;
@@ -50,12 +50,17 @@
 		border-radius: var(--radius);
 		overflow: hidden;
 		background: var(--bg-elev);
+		border: 1px solid var(--border);
 		box-shadow: var(--shadow);
 	}
 	.poster img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		transition: transform 0.35s ease;
+	}
+	.card:hover .poster img {
+		transform: scale(1.025);
 	}
 	.poster-placeholder {
 		width: 100%;
@@ -63,27 +68,28 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 42px;
+		font-size: 40px;
 		font-weight: 800;
 		background: linear-gradient(135deg, var(--accent-soft), var(--bg-elev-2));
-		color: var(--accent);
+		color: var(--accent-strong);
 	}
 	.info {
-		padding: 8px 2px 0;
+		padding: 10px 2px 0;
 	}
 	.name {
-		font-size: 13px;
+		font-size: 14px;
 		font-weight: 600;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
+		line-clamp: 2;
 		-webkit-box-orient: vertical;
-		line-height: 1.3;
+		line-height: 1.35;
 	}
 	.age {
-		font-size: 11px;
+		font-size: 12px;
 		color: var(--text-dim);
-		margin-top: 3px;
+		margin-top: 4px;
 	}
 </style>

@@ -7,6 +7,8 @@
 	import Download from 'lucide-svelte/icons/download';
 	import Upload from 'lucide-svelte/icons/upload';
 	import Cloud from 'lucide-svelte/icons/cloud';
+	import Moon from 'lucide-svelte/icons/moon';
+	import Sun from 'lucide-svelte/icons/sun';
 
 	let webdav = $state<WebDAVConfig>({ url: '', username: '', password: '', remoteDir: '/Pergamon' });
 	let syncResult = $state('');
@@ -14,7 +16,7 @@
 	let syncOnStart = $state(false);
 	let syncOnShutdown = $state(false);
 	let theme = $state('dark');
-	let accent = $state('#7c5cff');
+	let accent = $state('#a94f2f');
 	let loaded = $state(false);
 
 	onMount(async () => {
@@ -25,7 +27,7 @@
 		syncOnStart = (await settingsApi.get('sync_on_startup')) === '1';
 		syncOnShutdown = (await settingsApi.get('sync_on_shutdown')) === '1';
 		theme = (await settingsApi.get('theme')) || 'dark';
-		accent = (await settingsApi.get('accent')) || '#7c5cff';
+		accent = (await settingsApi.get('accent')) || '#a94f2f';
 		loaded = true;
 	});
 
@@ -121,6 +123,7 @@
 {#if loaded}
 	<div class="page">
 		<h1>Настройки</h1>
+		<p class="page-hint">Синхронизация, резервные копии и оформление приложения.</p>
 
 		<section class="section">
 			<h2><Cloud size={18} /> Синхронизация WebDAV</h2>
@@ -192,8 +195,12 @@
 			<div class="field">
 				<span class="label">Тема</span>
 				<div class="theme-row">
-					<button class="btn theme-btn" class:active={theme === 'dark'} onclick={() => setTheme('dark')}>🌙 Тёмная</button>
-					<button class="btn theme-btn" class:active={theme === 'light'} onclick={() => setTheme('light')}>☀️ Светлая</button>
+					<button class="btn theme-btn" class:active={theme === 'dark'} onclick={() => setTheme('dark')}>
+						<Moon size={15} /> Тёмная
+					</button>
+					<button class="btn theme-btn" class:active={theme === 'light'} onclick={() => setTheme('light')}>
+						<Sun size={15} /> Светлая
+					</button>
 				</div>
 			</div>
 			<div class="field">
@@ -204,6 +211,8 @@
 							class="accent-dot"
 							class:active={accent === c}
 							style="background:{c}"
+							title={c}
+							aria-label={'Акцент ' + c}
 							onclick={() => setAccent(c)}
 						></button>
 					{/each}
@@ -215,62 +224,75 @@
 
 <style>
 	.page {
-		max-width: 640px;
+		max-width: 760px;
 		margin: 0 auto;
 	}
 	h1 {
-		font-size: 24px;
-		margin-bottom: 24px;
+		font-size: 30px;
+		font-weight: 700;
+		line-height: 1.15;
+	}
+	.page-hint {
+		color: var(--text-dim);
+		font-size: 13.5px;
+		margin: 6px 0 24px;
 	}
 	.section {
 		background: var(--bg-elev);
-		border-radius: var(--radius);
-		padding: 18px 20px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		padding: 22px 24px;
 		margin-bottom: 18px;
 	}
 	.section h2 {
 		display: flex;
 		align-items: center;
-		gap: 8px;
-		font-size: 16px;
-		font-weight: 600;
-		margin-bottom: 12px;
+		gap: 9px;
+		font-size: 18px;
+		font-weight: 700;
+		margin-bottom: 10px;
 	}
 	.hint {
-		font-size: 12px;
+		font-size: 13px;
 		color: var(--text-faint);
-		margin-bottom: 14px;
+		margin-bottom: 16px;
 	}
 	.form-row {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 12px;
+		gap: 14px;
 	}
 	.actions {
 		display: flex;
 		gap: 8px;
-		margin-top: 14px;
+		margin-top: 16px;
 		flex-wrap: wrap;
 	}
 	.auto-sync {
-		margin-top: 14px;
+		margin-top: 16px;
+		padding-top: 14px;
+		border-top: 1px solid var(--border);
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: 8px;
 	}
 	.checkbox-row {
 		display: flex;
 		align-items: center;
-		gap: 8px;
-		font-size: 13px;
+		gap: 9px;
+		font-size: 13.5px;
 		color: var(--text-dim);
 		cursor: pointer;
 	}
+	.checkbox-row input {
+		accent-color: var(--accent);
+	}
 	.status {
-		padding: 10px 14px;
+		padding: 11px 14px;
 		border-radius: var(--radius-sm);
+		border: 1px solid var(--accent-soft);
 		background: var(--accent-soft);
-		color: var(--accent);
+		color: var(--accent-strong);
 		font-size: 13px;
 		margin-bottom: 16px;
 	}
@@ -284,12 +306,13 @@
 		gap: 8px;
 	}
 	.theme-btn.active {
-		background: var(--accent);
-		color: #fff;
+		background: var(--accent-soft);
+		color: var(--accent-strong);
+		border-color: transparent;
 	}
 	.accent-row {
 		display: flex;
-		gap: 8px;
+		gap: 9px;
 		flex-wrap: wrap;
 	}
 	.accent-dot {
@@ -300,21 +323,28 @@
 		transition: border-color 0.12s, transform 0.12s;
 	}
 	.accent-dot:hover {
-		transform: scale(1.15);
+		transform: scale(1.12);
 	}
 	.accent-dot.active {
 		border-color: var(--text);
 		box-shadow: 0 0 0 2px var(--bg-elev);
 	}
-	.spin {
+	:global(.spin) {
 		animation: spin 1s linear infinite;
 	}
 	@keyframes spin {
-		from { transform: rotate(0deg); }
-		to { transform: rotate(360deg); }
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
 	}
 
 	@media (max-width: 640px) {
+		.section {
+			padding: 18px;
+		}
 		.form-row {
 			grid-template-columns: 1fr;
 		}

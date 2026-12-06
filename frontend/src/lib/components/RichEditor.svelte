@@ -26,18 +26,20 @@
 
 <style>
 	.editor :global(.tiptap) {
-		min-height: 120px;
-		padding: 10px 14px;
+		min-height: 160px;
+		padding: 12px 14px;
 		border-radius: var(--radius-sm);
-		background: var(--bg-elev-2);
+		background: var(--bg);
 		border: 1px solid var(--border);
 		outline: none;
 		color: var(--text);
-		font-size: 14px;
-		line-height: 1.6;
+		font-size: 14.5px;
+		line-height: 1.7;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
 	}
 	.editor:focus-within :global(.tiptap) {
 		border-color: var(--accent);
+		box-shadow: var(--ring);
 	}
 	.editor :global(p) {
 		margin: 0 0 8px;
@@ -61,5 +63,8 @@
 		padding-left: 12px;
 		margin: 8px 0;
 		color: var(--text-dim);
+	}
+	.editor :global(a) {
+		color: var(--accent-strong);
 	}
 </style>

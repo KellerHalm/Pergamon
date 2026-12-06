@@ -20,19 +20,19 @@ export const TYPES = [
 ];
 
 export const STATUSES = [
-	{ id: 'planned', label: 'Запланировано', color: '#5b9cff' },
-	{ id: 'progress', label: 'В процессе', color: '#f5a623' },
-	{ id: 'done', label: 'Завершено', color: '#34c759' },
-	{ id: 'paused', label: 'Отложено', color: '#8e8e93' },
-	{ id: 'dropped', label: 'Брошено', color: '#ff453a' }
+	{ id: 'planned', label: 'Запланировано', color: '#5b82b8' },
+	{ id: 'progress', label: 'В процессе', color: '#b07d2b' },
+	{ id: 'done', label: 'Завершено', color: '#4f8a5b' },
+	{ id: 'paused', label: 'Отложено', color: '#8a877e' },
+	{ id: 'dropped', label: 'Брошено', color: '#b24a44' }
 ];
 
 export const RELEASE_STATUSES = [
-	{ id: 'announced', label: 'Анонс', color: '#b388ff' },
-	{ id: 'ongoing', label: 'Онгоинг', color: '#2dd4bf' },
-	{ id: 'finished', label: 'Закончен', color: '#34c759' },
-	{ id: 'hiatus', label: 'Заморожен', color: '#f5a623' },
-	{ id: 'cancelled', label: 'Отменён', color: '#ff453a' }
+	{ id: 'announced', label: 'Анонс', color: '#7a6a9e' },
+	{ id: 'ongoing', label: 'Онгоинг', color: '#3d8a80' },
+	{ id: 'finished', label: 'Закончен', color: '#4f8a5b' },
+	{ id: 'hiatus', label: 'Заморожен', color: '#b07d2b' },
+	{ id: 'cancelled', label: 'Отменён', color: '#b24a44' }
 ];
 
 export const NAME_KINDS = [
@@ -69,7 +69,7 @@ export const WATCH_PROGRESS = [
 	{ id: 'minutes', label: 'Минуты' }
 ];
 
-export const ACCENTS = ['#7c5cff', '#ff5c8a', '#00b894', '#0984e3', '#e17055', '#fdcb6e', '#6c5ce7', '#e84393'];
+export const ACCENTS = ['#a94f2f', '#b07d2b', '#7d7a33', '#2f7d72', '#3b6ea8', '#6b4f8a', '#a8455a', '#4a4a48'];
 
 export function categoryLabel(id: string): string {
 	return ALL_CATEGORIES.find((c) => c.id === id)?.label || id;
